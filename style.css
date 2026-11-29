@@ -1,0 +1,371 @@
+/* ==========================================================
+   Personal homepage styles
+   Sections in this file:
+     1. Colors and fonts (variables)
+     2. Base styles
+     3. Accessibility helpers
+     4. Header and navigation
+     5. Hero
+     6. Content sections
+     7. Footer
+     8. Wider screens
+     9. Reduced motion
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   1. Colors and fonts
+   Change a value here and it updates everywhere on the site.
+   ---------------------------------------------------------- */
+:root {
+  --color-background: #F4F6F8;
+  --color-text: #101C26;
+  --color-text-muted: #4A5A68;
+  --color-line: #C9D3DC;
+  --color-accent: #0B57D0;
+  --color-white: #FFFFFF;
+
+  --font-heading: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+
+/* ----------------------------------------------------------
+   2. Base styles
+   ---------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Keeps headings from hiding under the sticky header after a jump link */
+  scroll-padding-top: 4.5rem;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+/* Centers the content and limits how wide it can get */
+.wrap {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+p {
+  max-width: 40rem;
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+
+/* ----------------------------------------------------------
+   3. Accessibility helpers
+   ---------------------------------------------------------- */
+
+/* Visible outline for keyboard users */
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* "Skip to content" link: hidden until a keyboard user tabs to it */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background-color: var(--color-text);
+  color: var(--color-white);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+
+/* ----------------------------------------------------------
+   4. Header and navigation
+   ---------------------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--color-background);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.brand {
+  color: var(--color-text);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-list a {
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-list a:hover {
+  border-bottom-color: var(--color-accent);
+}
+
+
+/* ----------------------------------------------------------
+   5. Hero (name and short introduction)
+   ---------------------------------------------------------- */
+.hero {
+  padding: 4.5rem 0 3.5rem;
+}
+
+/* Box around the name */
+.frame {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  /* Scales with the screen width, but never below 2.4rem or above 5.5rem */
+  font-size: clamp(2.4rem, 9vw, 5.5rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+/* Small squares on the corners of the box */
+.handle {
+  position: absolute;
+  width: 0.7rem;
+  height: 0.7rem;
+  background-color: var(--color-white);
+  border: 1.5px solid var(--color-accent);
+}
+
+.handle-top-left {
+  top: -0.4rem;
+  left: -0.4rem;
+}
+
+.handle-top-right {
+  top: -0.4rem;
+  right: -0.4rem;
+}
+
+.handle-bottom-left {
+  bottom: -0.4rem;
+  left: -0.4rem;
+}
+
+.handle-bottom-right {
+  right: -0.4rem;
+  bottom: -0.4rem;
+}
+
+.lead {
+  max-width: 36rem;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+
+.quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  font-weight: 500;
+}
+
+
+/* ----------------------------------------------------------
+   6. Content sections
+   On phones the heading sits above the content.
+   On wide screens it moves to a column on the left (see section 8).
+   ---------------------------------------------------------- */
+.section {
+  padding: 2.75rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.section-layout {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.section h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* One item inside a section: a school, a project, a job, an interest */
+.entry {
+  margin-bottom: 1.75rem;
+}
+
+.entry:last-child {
+  margin-bottom: 0;
+}
+
+.entry h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* Dates, places and roles under a title */
+.meta {
+  margin-bottom: 0.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+/* Technology line at the end of a project */
+.tech {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+/* A list without bullets */
+.plain-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#contact .plain-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.plain-list li {
+  margin-bottom: 0.35rem;
+}
+
+/* Skills list in the About section */
+.facts {
+  max-width: 40rem;
+  margin: 1.5rem 0 0;
+}
+
+.fact {
+  display: grid;
+  gap: 0.1rem 1rem;
+  padding: 0.6rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.fact dt {
+  font-weight: 600;
+}
+
+.fact dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+
+/* ----------------------------------------------------------
+   7. Footer
+   ---------------------------------------------------------- */
+.site-footer {
+  padding: 1.5rem 0 2.5rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+
+/* ----------------------------------------------------------
+   8. Wider screens (tablets and desktops)
+   ---------------------------------------------------------- */
+@media (min-width: 52rem) {
+
+  .hero {
+    padding: 6rem 0 4.5rem;
+  }
+
+  /* Heading in a left column, content on the right */
+  .section-layout {
+    grid-template-columns: 12rem 1fr;
+    gap: 2rem;
+  }
+
+  .section h2 {
+    padding-top: 0.15rem;
+  }
+
+  .fact {
+    grid-template-columns: 9rem 1fr;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   9. Reduced motion
+   People who turned off animations in their system settings
+   get instant jumps instead of smooth scrolling.
+   ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
